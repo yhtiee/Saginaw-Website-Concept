@@ -1,0 +1,33 @@
+/* the badge and the menu: one straight row, level with each other. On the home page the links sit on the ball's line. */
+.hd { position: absolute; left: 50%; top: 0; width: 144rem; margin-left: -72rem; z-index: 10; pointer-events: none; }
+.hd > :not(.air) { pointer-events: auto; }
+.hd .home { position: absolute; left: 5.6rem; top: 1.8rem; line-height: 0; border-radius: 99rem; }
+.hd .home img { width: auto; height: 8.4rem; }
+.hd ul { position: absolute; left: 50%; top: 3.8rem; transform: translateX(-50%); display: flex; gap: 4.4rem; }
+.hd li a { display: block; color: var(--ink); text-decoration: none; font: 600 2.1rem/4.4rem var(--text); white-space: nowrap; }
+.hd li a:is(:hover, [aria-current]) { color: var(--seat); text-decoration: underline; text-decoration-color: var(--orange); text-decoration-thickness: .4rem; text-underline-offset: .8rem; }
+.hd .mb, .hd .more { display: none; }
+
+.hd.arc .home { top: 2.8rem; }
+.hd.arc .home img { height: 10.4rem; }
+.hd.arc ul { display: block; left: 0; top: var(--y); transform: none; }
+.hd.arc li { position: absolute; }
+.hd.arc li::before { content: ""; position: absolute; left: -.6rem; top: -.6rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: var(--ink); }
+.hd.arc li a { position: absolute; left: 0; bottom: 1rem; transform: translateX(-50%); }
+.hd.arc li:nth-child(1) { left: 25.2rem; top: 29.6rem; }
+.hd.arc li:nth-child(1) a { left: auto; right: 1.2rem; bottom: -2.2rem; transform: none; }
+.hd.arc li:nth-child(2) { left: 37.7rem; top: 15.4rem; }
+.hd.arc li:nth-child(3) { left: 49.4rem; top: 10rem; }
+.hd.arc li:nth-child(4) { left: 60.2rem; top: 9.3rem; }
+.hd.arc li:nth-child(5) { left: 70.6rem; top: 11.3rem; }
+
+/* the last strip of every page */
+.ft { background: var(--rafters); color: var(--paint); }
+.ft .in { width: min(100%, 144rem); min-height: 20rem; margin: 0 auto; padding: 3rem 5.6rem; display: flex; align-items: center; gap: 3.6rem; }
+.ft img { width: auto; height: 12.8rem; }
+.ft .in > div { flex: 1; }
+.ft p { max-width: 66rem; color: var(--steel); font: 500 1.8rem/1.44 var(--text); }
+.ft .sign { max-width: none; margin-bottom: .6rem; color: var(--paint); font: 700 2.2rem/1.45 var(--sign); }
+.ft ul { display: flex; gap: 2.8rem; }
+.ft a { color: var(--paint); font: 600 2rem/4.8rem var(--text); text-underline-offset: .5rem; text-decoration-thickness: 2px; }
+.ft a:focus-visible { outline-color: var(--gold); }

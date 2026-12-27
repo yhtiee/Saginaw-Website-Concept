@@ -1,0 +1,41 @@
+/* The ball and its line. Each shot is drawn in the pixels of the design (144 by 81rem is 1440 by 810), then scaled with the text. */
+.air { position: absolute; left: 0; top: 0; width: 1440px; height: 810px; transform: scale(var(--k)); transform-origin: 0 0; pointer-events: none; z-index: 3; }
+.air svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.line { fill: none; stroke: var(--orange); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; }
+.ball { position: absolute; left: 0; top: 0; offset-rotate: 0deg; offset-anchor: 50% 50%; offset-distance: 100%; }
+.ball img { width: 100%; height: 100%; }
+.hop { transition: translate .5s cubic-bezier(.3, .1, .4, 1); }
+.line { transition: opacity .3s; }
+.line.gone { opacity: 0; }
+/* 1rem in tenths of a pixel, as a plain number, because a path cannot be written in rem */
+.os, .hd { --k: tan(atan2(1rem, 10px)); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A section waits, empty, until it is on the screen. Then its shot plays once. */
+  .js .os:not([data-go]) :is(.line, .ball, .late, .rack button, .drape) { opacity: 0; }
+  .js .os[data-go] .line { animation: draw var(--t, 2.4s) .3s cubic-bezier(.3, .1, .5, 1) backwards; }
+  .js .os[data-go] .ball { animation: fly var(--t, 2.4s) .3s cubic-bezier(.3, .1, .5, 1) backwards; }
+  .js .os[data-go] .ball.grow { animation-name: grow; }
+  .js .os[data-go] .ball.print { animation-name: slide; }
+  .js .os[data-go] .late { animation: late .6s .9s backwards; }
+  .js .os[data-go] .rack button { animation: drop .6s calc(.1s + var(--i) * .09s) cubic-bezier(.3, .7, .4, 1.25) backwards; }
+  .js .os[data-go] .drape { animation: hang 1.2s .3s cubic-bezier(.2, .8, .25, 1) backwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+@keyframes draw { from { stroke-dashoffset: 1; } }
+@keyframes fly { from { offset-distance: 0%; transform: rotate(-700deg); } }
+@keyframes grow { from { offset-distance: 0%; transform: rotate(-500deg) scale(.07); } }
+@keyframes slide { from { offset-distance: 0%; transform: rotate(-40deg); } }
+@keyframes late { from { opacity: 0; } }
+@keyframes drop { from { transform: translateY(-42rem); } }
+@keyframes hang { 0% { transform: translateY(-104%) scaleX(.93); } 55% { transform: translateY(0) scaleX(1.02); } 72% { transform: translateY(-3%) scaleX(.985); } }
+
+/* going to another page */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(.page) { animation: leave .18s ease-in both; }
+  ::view-transition-new(.page) { animation: late .28s ease-out both; }
+}
+@keyframes leave { to { opacity: 0; } }
